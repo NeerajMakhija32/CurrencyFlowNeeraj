@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="CurrencyFlow - A smart currency converter with updated exchange rates and conversion history.">
+
+    <meta name="theme-color" content="#0b1220">
+
+    <title>CurrencyFlow | Smart Currency Converter</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="#" class="logo" aria-label="CurrencyFlow Home">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+
+                <span>Currency<span class="highlight">Flow</span></span>
+
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a href="#converter" class="active" aria-current="location">
+                    Converter
+                </a>
+
+                <a href="#rates">
+                    Exchange Rates
+                </a>
+
+                <a href="#history">
+                    History
+                </a>
+
+            </nav>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch color theme">
+
+                <i class="fa-solid fa-sun"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-container">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+
+                <i class="fa-solid fa-globe"></i>
+
+                SMART CURRENCY CONVERSION
+
+            </div>
+
+            <h1>
+                Money without <span>borders.</span>
+            </h1>
+
+            <p>
+                Convert global currencies with updated exchange rates.
+                Simple, fast and reliable.
+            </p>
+
+            <div class="hero-trust">
+
+                <span>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Free to use
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-check-circle"></i>
+                    No sign-up required
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONVERTER ================= -->
+
+        <section class="converter-section" id="converter">
+
+            <div class="converter-card">
+
+                <div class="card-header">
+
+                    <div class="card-heading">
+
+                        <h2>
+
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+
+                            Currency Converter
+
+                        </h2>
+
+                        <p>Convert between global currencies.</p>
+
+                    </div>
+
+                    <div class="rate-status">
+
+                        <span class="status-dot"></span>
+
+                        Reference Rates
+
+                    </div>
+
+                </div>
+
+
+                <form id="converter-form">
+
+                    <!-- AMOUNT -->
+
+                    <div class="form-group amount-group">
+
+                        <label for="amount">Amount</label>
+
+                        <div class="amount-wrapper">
+
+                            <input
+                                type="number"
+                                id="amount"
+                                value="100"
+                                min="0.01"
+                                step="any"
+                                inputmode="decimal"
+                                placeholder="Enter amount"
+                                required>
+
+                            <span id="amount-currency">USD</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CURRENCY SELECTION -->
+
+                    <div class="currency-row">
+
+                        <!-- FROM CURRENCY -->
+
+                        <div class="form-group from-group">
+
+                            <label for="from-currency">From</label>
+
+                            <div class="currency-select">
+
+                                <img
+                                    id="from-flag"
+                                    src="https://flagcdn.com/w80/us.png"
+                                    alt="United States flag">
+
+                                <select id="from-currency" required>
+
+                                    <option value="USD">
+                                        USD - US Dollar
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SWAP BUTTON -->
+
+                        <button
+                            type="button"
+                            id="swap-btn"
+                            class="swap-btn"
+                            aria-label="Swap currencies"
+                            title="Swap currencies">
+
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                        </button>
+
+
+                        <!-- TO CURRENCY -->
+
+                        <div class="form-group to-group">
+
+                            <label for="to-currency">To</label>
+
+                            <div class="currency-select">
+
+                                <img
+                                    id="to-flag"
+                                    src="https://flagcdn.com/w80/in.png"
+                                    alt="India flag">
+
+                                <select id="to-currency" required>
+
+                                    <option value="INR">
+                                        INR - Indian Rupee
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONVERSION RESULT -->
+
+                    <div class="result-box" aria-live="polite">
+
+                        <div class="result-top">
+
+                            <div class="result-content">
+
+                                <p id="conversion-label">
+                                    100 USD equals
+                                </p>
+
+                                <h2 id="converted-amount">
+                                    -- INR
+                                </h2>
+
+                            </div>
+
+                            <div class="result-icon" aria-hidden="true">
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="exchange-info">
+
+                            <p id="exchange-rate">
+                                Exchange rate will appear here.
+                            </p>
+
+                            <p id="last-updated">
+                                Waiting for exchange rates
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <div
+                        id="error-message"
+                        class="error-message"
+                        role="alert"
+                        hidden>
+                    </div>
+
+
+                    <!-- CONVERT BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="convert-btn"
+                        class="convert-btn">
+
+                        <i class="fa-solid fa-arrows-rotate"></i>
+
+                        <span id="convert-btn-text">
+                            Convert Currency
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- CONVERTER FOOTER -->
+
+                <div class="converter-footer">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        Exchange rates are for informational purposes only.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EXCHANGE RATES ================= -->
+
+        <section class="rates-section" id="rates">
+
+            <div class="section-header">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        GLOBAL MARKET
+                    </span>
+
+                    <h2>Popular Exchange Rates</h2>
+
+                    <p>Explore popular currencies against INR.</p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="refresh-rates"
+                    class="refresh-btn">
+
+                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                    <span>Refresh Rates</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="rates-grid" id="rates-grid">
+
+                <!-- USD CARD -->
+
+                <div class="rate-card">
+
+                    <div class="rate-card-top">
+
+                        <img
+                            src="https://flagcdn.com/w80/us.png"
+                            alt="United States flag">
+
+                        <span>USD</span>
+
+                    </div>
+
+                    <h3>US Dollar</h3>
+
+                    <h2>--</h2>
+
+                    <p>Loading exchange rate</p>
+
+                </div>
+
+
+                <!-- EUR CARD -->
+
+                <div class="rate-card">
+
+                    <div class="rate-card-top">
+
+                        <img
+                            src="https://flagcdn.com/w80/eu.png"
+                            alt="European Union flag">
+
+                        <span>EUR</span>
+
+                    </div>
+
+                    <h3>Euro</h3>
+
+                    <h2>--</h2>
+
+                    <p>Loading exchange rate</p>
+
+                </div>
+
+
+                <!-- GBP CARD -->
+
+                <div class="rate-card">
+
+                    <div class="rate-card-top">
+
+                        <img
+                            src="https://flagcdn.com/w80/gb.png"
+                            alt="United Kingdom flag">
+
+                        <span>GBP</span>
+
+                    </div>
+
+                    <h3>British Pound</h3>
+
+                    <h2>--</h2>
+
+                    <p>Loading exchange rate</p>
+
+                </div>
+
+
+                <!-- JPY CARD -->
+
+                <div class="rate-card">
+
+                    <div class="rate-card-top">
+
+                        <img
+                            src="https://flagcdn.com/w80/jp.png"
+                            alt="Japan flag">
+
+                        <span>JPY</span>
+
+                    </div>
+
+                    <h3>Japanese Yen</h3>
+
+                    <h2>--</h2>
+
+                    <p>Loading exchange rate</p>
+
+                </div>
+
+            </div>
+
+            <div class="rates-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Rates are based on the latest available daily reference data.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HISTORY ================= -->
+
+        <section class="history-section" id="history">
+
+            <div class="section-header">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        YOUR ACTIVITY
+                    </span>
+
+                    <h2>Conversion History</h2>
+
+                    <p>View and manage your recent conversions.</p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="clear-history"
+                    class="clear-btn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    <span>Clear History</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="history-card">
+
+                <div id="history-list"></div>
+
+                <div class="empty-state" id="empty-history">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    </div>
+
+                    <h3>No conversions yet</h3>
+
+                    <p>Your currency conversions will appear here.</p>
+
+                    <a href="#converter" class="empty-action">
+
+                        Make a conversion
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="history-note">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <span>
+                    Your history is stored locally in your browser.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURES ================= -->
+
+        <section class="features-section" aria-label="CurrencyFlow features">
+
+            <div class="features-heading">
+
+                <span class="section-label">
+                    BUILT FOR EVERYONE
+                </span>
+
+                <h2>Why CurrencyFlow?</h2>
+
+                <p>Everything you need for everyday currency conversion.</p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <!-- FEATURE 1 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>Global Currencies</h3>
+
+                        <p>
+                            Convert between supported international currencies.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>Fast Conversion</h3>
+
+                        <p>
+                            Get currency conversion results in seconds.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>Local History</h3>
+
+                        <p>
+                            Your conversion history stays in your browser.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                    Currency<span>Flow</span>
+
+                </div>
+
+                <p>Making currency conversion simple.</p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#converter">Converter</a>
+
+                <a href="#rates">Exchange Rates</a>
+
+                <a href="#history">History</a>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 CurrencyFlow. All rights reserved.
+                </p>
+
+                <p class="developer-credit">
+
+                    Designed &amp; Developed with
+
+                    <i class="fa-solid fa-heart footer-heart"></i>
+
+                    by <strong>Neeraj Makhija</strong>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= TOAST NOTIFICATIONS ================= -->
+
+    <div
+        class="toast-container"
+        id="toast-container"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
